@@ -1,1 +1,788 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Patricia Munhequete | Portfolio</title>
+
+  <meta name="description" content="Portfolio of Patricia Munhequete, MSc student in Nanoscience and Nanotechnology, interested in semiconductor technology, photonics and quantum technologies.">
+
+  <style>
+    :root {
+      --cream: #f8f1e8;
+      --beige: #e9d5bd;
+      --gold: #ae8150;
+      --brown: #795433;
+      --black: #211d19;
+      --white: #fffdf9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 241, 232, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--beige);
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: auto;
+      padding: 17px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      color: var(--brown);
+      letter-spacing: 4px;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 9px 18px;
+      border: 1px solid transparent;
+      border-radius: 30px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: var(--beige);
+      border-color: var(--gold);
+      color: var(--brown);
+    }
+
+    .nav-links .cv-button {
+      background: var(--gold);
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 690px;
+      padding: 75px 7%;
+      display: grid;
+      grid-template-columns: 0.85fr 1.4fr 1fr;
+      align-items: center;
+      gap: 35px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 15%, #e7c8a8 0, transparent 30%),
+        linear-gradient(120deg, #f3e5d5, #fffaf3 55%, #e6d1b9);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(174,129,80,.3);
+      border-radius: 50%;
+      right: -180px;
+      bottom: -180px;
+      pointer-events: none;
+    }
+
+    .portrait {
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 9px;
+      border: 3px solid var(--gold);
+      background: #e7b5b1;
+      margin: auto;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      color: var(--brown);
+      font-weight: bold;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      color: var(--gold);
+      font-size: clamp(48px, 5.5vw, 82px);
+      line-height: 1.05;
+      margin: 15px 0;
+    }
+
+    .hero-content h2 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    .tagline {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      margin: 25px 0;
+      color: var(--brown);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 25px;
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      background: var(--gold);
+      color: white;
+      transition: .3s;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--brown);
+      transform: translateY(-3px);
+    }
+
+    .button.outline {
+      background: transparent;
+      color: var(--brown);
+    }
+
+    .button.outline:hover {
+      background: var(--beige);
+    }
+
+    /* HERO SCIENCE VISUAL */
+
+    .science-visual {
+      min-height: 340px;
+      border-radius: 48% 48% 15px 15px;
+      background:
+        linear-gradient(145deg, rgba(30,25,20,.08), rgba(30,25,20,.3)),
+        url("assets/semiconductor-hero.jpg") center/cover,
+        linear-gradient(135deg, #d6b28c, #493c32);
+      box-shadow: 0 15px 40px rgba(80,55,30,.18);
+      position: relative;
+    }
+
+    .science-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      font-family: Georgia, serif;
+      background: rgba(35,25,18,.65);
+      padding: 9px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    /* SOCIAL LINKS */
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding: 22px;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .social-links a {
+      color: var(--brown);
+      font-weight: bold;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .social-links a:hover {
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 85px 7%;
+      scroll-margin-top: 75px;
+    }
+
+    .section-heading {
+      font-family: Georgia, serif;
+      color: var(--brown);
+      font-size: 43px;
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      color: #66594d;
+      margin-bottom: 35px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .interests {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .interest {
+      background: var(--white);
+      padding: 22px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px solid var(--beige);
+      transition: .3s;
+    }
+
+    .interest:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(80,55,30,.08);
+    }
+
+    .interest span {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .interest h3 {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      color: var(--brown);
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      background: #f0e2d2;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 25px;
+      border: 1px solid var(--beige);
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 25px rgba(70,50,30,.12);
+    }
+
+    .project-card .project-icon {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .project-card h3 {
+      font-family: Georgia, serif;
+      color: var(--brown);
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .project-link {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact .section-intro {
+      margin: 0 auto 30px;
+    }
+
+    footer {
+      background: var(--beige);
+      padding: 30px 7%;
+      text-align: center;
+      color: var(--brown);
+      font-size: 13px;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      animation: appear .9s ease both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+      }
+
+      .hero {
+        grid-template-columns: 1fr 1.5fr;
+        text-align: center;
+      }
+
+      .science-visual {
+        grid-column: 1 / -1;
+        min-height: 230px;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        justify-content: center;
+        gap: 3px;
+      }
+
+      .nav-links a {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 7%;
+      }
+
+      .portrait {
+        max-width: 230px;
+      }
+
+      h1 {
+        font-size: 52px;
+      }
+
+      .science-visual {
+        grid-column: auto;
+        min-height: 240px;
+      }
+
+      section {
+        padding: 60px 7%;
+      }
+
+      .section-heading {
+        font-size: 35px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .interests {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">PATRICIA MUNHEQUETE</a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/Patricia_MUNHEQUETE_CV.pdf"
+           class="cv-button" target="_blank">
+           Resume ↓
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <main>
+    <section class="hero" id="home">
+
+      <div class="portrait reveal">
+        <img src="assets/profile.jpg"
+             alt="Patricia Munhequete">
+      </div>
+
+      <div class="hero-content reveal">
+
+        <p class="eyebrow">
+          MSc Student in Nanoscience & Nanotechnology
+        </p>
+
+        <h1>Patricia<br>Munhequete</h1>
+
+        <h2>
+          Computer Science & Telecommunication Engineering
+        </h2>
+
+        <p class="tagline">
+          Exploring the nanoscale today,<br>
+          for a more innovative and sustainable tomorrow.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="button">
+            Explore My Work →
+          </a>
+
+          <a href="#about" class="button outline">
+            About Me ↓
+          </a>
+        </div>
+
+      </div>
+
+      <div class="science-visual">
+        <div class="science-label">
+          Semiconductor Technology · Nanoscience
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SOCIAL LINKS -->
+    <div class="social-links">
+      <a href="www.linkedin.com/in/patricia-munhequete-nanoscientist"
+         target="_blank" rel="noopener noreferrer">
+        LinkedIn ↗
+      </a>
+
+      <a href="mailto:pmunhequete@gmail.com">
+        Email ✉
+      </a>
+
+      <a href="https://github.com/patriciamunhequete"
+         target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+
+      <div>
+        <h2 class="section-heading">About Me</h2>
+
+        <p class="section-intro">
+          I am a Master's student in Nanoscience and
+          Nanotechnology, with a background in Computer
+          Science and Telecommunication Engineering.
+
+          My interests lie at the intersection of
+          semiconductor technology, electronics and
+          sustainability. I am particularly interested
+          in semiconductor devices, fabrication processes,
+          photonics and emerging technologies.
+        </p>
+
+        <a href="assets/resume.pdf"
+           class="button outline" target="_blank">
+          View My Resume →
+        </a>
+      </div>
+
+      <div class="interests">
+
+        <div class="interest">
+          <span>▦</span>
+          <h3>Semiconductor Devices</h3>
+        </div>
+
+        <div class="interest">
+          <span>✧</span>
+          <h3>Photonics</h3>
+        </div>
+
+        <div class="interest">
+          <span>⚛</span>
+          <h3>Quantum Technologies</h3>
+        </div>
+
+        <div class="interest">
+          <span>⌁</span>
+          <h3>RF & Electromagnetics</h3>
+        </div>
+
+        <div class="interest">
+          <span>⌘</span>
+          <h3>Machine Learning</h3>
+        </div>
+
+        <div class="interest">
+          <span>⚗</span>
+          <h3>Nanotechnology</h3>
+        </div>
+
+        <div class="interest">
+          <span>♧</span>
+          <h3>Sustainable Technology</h3>
+        </div>
+
+        <div class="interest">
+          <span>⚙</span>
+          <h3>Cleanroom & Fabrication</h3>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+
+      <h2 class="section-heading">My Projects</h2>
+
+      <p class="section-intro">
+        A selection of my academic and personal projects
+        in nanoscience, electronics and beyond.
+      </p>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="project-icon">⌘</div>
+          <h3>Semiconductor Simulator</h3>
+          <p>
+            Exploring semiconductor device behaviour
+            through simulations and computational models.
+          </p>
+          <a href="https://github.com/patriciamunhequete/Semiconductor-lab"
+             class="project-link" target="_blank"
+             rel="noopener noreferrer">
+            Explore Project →
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon">▦</div>
+          <h3>MESFET Fabrication</h3>
+          <p>
+            Studying MESFET structures, masks,
+            fabrication steps and layout design using KLayout.
+          </p>
+          <a href="https://github.com/patriciamunhequete/Semiconductor-lab"
+             class="project-link" target="_blank"
+             rel="noopener noreferrer">
+            Explore Project →
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon">⌁</div>
+          <h3>IoT Smart Classroom</h3>
+          <p>
+            An intelligent monitoring system combining
+            sensors, connectivity and energy management.
+          </p>
+          <a href="https://github.com/patriciamunhequete/Semiconductor-lab"
+             class="project-link" target="_blank"
+             rel="noopener noreferrer">
+            Explore Project →
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon">⚛</div>
+          <h3>Quantum Technologies</h3>
+          <p>
+            Exploring quantum computing concepts,
+            quantum circuits and emerging applications.
+          </p>
+          <a href="YOUR-PROJECT-LINK"
+             class="project-link" target="_blank"
+             rel="noopener noreferrer">
+            Explore Project →
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon">◈</div>
+          <h3>Machine Learning</h3>
+          <p>
+            Computational projects exploring data,
+            algorithms and intelligent systems.
+          </p>
+          <a href="YOUR-PROJECT-LINK"
+             class="project-link" target="_blank"
+             rel="noopener noreferrer">
+            Explore Project →
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon">⌬</div>
+          <h3>Electronics & RF</h3>
+          <p>
+            Exploring electronic circuits,
+            transmission lines and RF engineering.
+          </p>
+          <a href="YOUR-PROJECT-LINK"
+             class="project-link" target="_blank"
+             rel="noopener noreferrer">
+            Explore Project →
+          </a>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+      <h2 class="section-heading">Let's Connect</h2>
+
+      <p class="section-intro">
+        Interested in research, semiconductor technology,
+        innovation or collaboration? I would love to connect.
+      </p>
+
+      <div class="buttons" style="justify-content:center">
+
+        <a href="mailto:YOUR-EMAIL@example.com"
+           class="button">
+          Get in Touch ✉
+        </a>
+
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/"
+           class="button outline"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 Patricia Munhequete ·
+      Building a smarter, more sustainable future through technology.
+    </p>
+
+    <div class="social-links">
+      <a href="#home">Home ↑</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
